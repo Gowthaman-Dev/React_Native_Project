@@ -25,6 +25,9 @@ app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/friends', friendRoutes);
 app.use('/api/messages', messageRoutes);
+app.get("/", (req, res) => {
+  res.send("Server running");
+});
 
 app.get('/test', (req, res) => res.json({ message: 'Backend is alive!' }));
 
