@@ -24,6 +24,13 @@ const MessageSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    edited: {
+      type: Boolean,
+      default: false,
+    },
+    editedAt: {
+      type: Date,
+    },
   },
   { timestamps: true }
 );

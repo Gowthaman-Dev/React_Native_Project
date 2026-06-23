@@ -32,7 +32,6 @@ export const setupChatSocket = (io, socket) => {
 
   socket.on('sendMessage', async ({ senderId, receiverId, text }) => {
     try {
-      // Create message with delivered: false by default
       const message = await Message.create({ senderId, receiverId, text, seen: false, delivered: false });
       const populated = await Message.findById(message._id)
         .populate('senderId', 'name email profilePic isOnline lastSeen')
